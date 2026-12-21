@@ -1,0 +1,8 @@
+provider,plan,vcpu,ram_gb,storage_gb,price_usd_per_month,source_url,read_date
+DigitalOcean,Basic 1 vCPU / 1 GiB,1,1,25,6.00,https://www.digitalocean.com/pricing/droplets,2026-10-31
+OVHcloud,VPS-1,2,4,40,4.54,https://www.ovhcloud.com/en/vps/,2026-10-31
+ScalaHosting,Build #1,2,4,50,22.46,https://www.scalahosting.com/vps-hosting,2026-10-31
+DigitalOcean,Basic 2 vCPU / 4 GiB,2,4,80,24.00,https://www.digitalocean.com/pricing/droplets,2026-10-31
+DigitalOcean,Basic 8 vCPU / 16 GiB,8,16,320,96.00,https://www.digitalocean.com/pricing/droplets,2026-10-31
+OVHcloud,VPS-4,8,24,200,23.37,https://www.ovhcloud.com/en/vps/,2026-10-31
+ScalaHosting,Build #4,12,24,200,71.21,https://www.scalahosting.com/vps-hosting,2026-10-31

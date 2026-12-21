@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS Unit Cost Calculator</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1a1a1a;line-height:1.5}
+  h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{border:1px solid #d0d0d0;padding:.45rem .6rem;text-align:right;font-size:.9rem}
+  th:first-child,td:first-child,td.prov{text-align:left}
+  thead th{background:#f4f4f4}
+  label{display:block;margin:.6rem 0 .2rem;font-weight:600}
+  input{width:9rem;padding:.35rem;border:1px solid #bbb;border-radius:4px}
+  .note{font-size:.85rem;color:#555}
+  a{color:#0a5}
+</style>
+</head>
+<body>
+<h1>VPS unit cost calculator</h1>
+<p class="note">Compare a VPS plan by the price you actually pay per unit of vCPU, RAM and storage. Every figure is a published monthly price divided by a published spec — no estimates. Enter your own plan below, or use the worked examples from the checked-in dataset.</p>
+
+<h2>Your plan</h2>
+<div>
+  <label>Monthly price (USD) <input id="price" type="number" min="0" step="0.01" value="6.00"></label>
+  <label>vCPU <input id="vcpu" type="number" min="0" step="1" value="1"></label>
+  <label>RAM (GB) <input id="ram" type="number" min="0" step="0.5" value="1"></label>
+  <label>Storage (GB) <input id="disk" type="number" min="0" step="1" value="25"></label>
+</div>
+<p id="out" aria-live="polite"></p>
+
+<h2>Worked examples from the dataset</h2>
+<table id="tbl">
+  <thead><tr><th>Provider</th><th>Plan</th><th>$/mo</th><th>$/GB RAM</th><th>$/vCPU</th><th>$/GB storage</th></tr></thead>
+  <tbody></tbody>
+</table>
+<p class="note">Source prices and specs: see <code>data/vps-plans.csv</code> for the official page and read date of each row. A blank result means the published spec was zero or missing — it is never filled with an estimate.</p>
+
+<script>
+function unit(price, n){ return (n>0) ? (price/n) : null; }
+function fmt(v){ return v===null ? "—" : "$"+v.toFixed(v<1?4:2); }
+function calc(){
+  var p=parseFloat(document.getElementById('price').value);
+  var c=parseFloat(document.getElementById('vcpu').value);
+  var r=parseFloat(document.getElementById('ram').value);
+  var d=parseFloat(document.getElementById('disk').value);
+  if([p,c,r,d].some(isNaN)){ document.getElementById('out').textContent="Enter a number in every field."; return; }
+  document.getElementById('out').textContent =
+    "Per GB RAM: "+fmt(unit(p,r))+" · Per vCPU: "+fmt(unit(p,c))+" · Per GB storage: "+fmt(unit(p,d));
+}
+['price','vcpu','ram','disk'].forEach(function(id){ document.getElementById(id).addEventListener('input',calc); });
+calc();
+
+var rows=[
+ ["DigitalOcean","Basic 1 vCPU / 1 GiB",6.00,1,1,25],
+ ["OVHcloud","VPS-1",4.54,2,4,40],
+ ["ScalaHosting","Build #1",22.46,2,4,50],
+ ["DigitalOcean","Basic 2 vCPU / 4 GiB",24.00,2,4,80],
+ ["DigitalOcean","Basic 8 vCPU / 16 GiB",96.00,8,16,320],
+ ["OVHcloud","VPS-4",23.37,8,24,200],
+ ["ScalaHosting","Build #4",71.21,12,24,200]
+];
+var tb=document.querySelector('#tbl tbody');
+rows.forEach(function(x){
+  var tr=document.createElement('tr');
+  tr.innerHTML="<td class='prov'>"+x[0]+"</td><td class='prov'>"+x[1]+"</td><td>"+fmt(x[2])+"</td><td>"+fmt(unit(x[2],x[4]))+"</td><td>"+fmt(unit(x[2],x[3]))+"</td><td>"+fmt(unit(x[2],x[5]))+"</td>";
+  tb.appendChild(tr);
+});
+</script>
+</body>
+</html>
